@@ -17,27 +17,41 @@ public class TestProyecto {
 		biblioteca.agregar(new EntidadLibro("234-34-34469-38-2", "djshfhs", 3, LocalDate.of(2000, 12, 4), 1.3));
 		biblioteca.agregar(new EntidadLibro("111-11-11111-11-1", "repetido", 3, LocalDate.of(2021, 6, 3), 22.3));
 
+		Boolean test = biblioteca
+				.agregar(new EntidadLibro("111-11-11111-11-1", "repetido", 3, LocalDate.of(2021, 6, 3), 22.3));
+		System.out.println(test);
+
 		try {
-			biblioteca.agregar(new EntidadLibro("111-11-11111-11-1", "repetido", 3, LocalDate.of(2021, 6, 3), 22.3));
+			biblioteca.agregar(new EntidadLibro(
+					null,
+					"inexistente", 3,
+					LocalDate.of(2021, 6, 3),
+					22.3));
+
 		} catch (IllegalArgumentException e) {
 			e.printStackTrace();
 		}
 
 		try {
-			biblioteca.agregar(new EntidadLibro(null, "inexistente", 3, LocalDate.of(2021, 6, 3), 22.3));
+			biblioteca.agregar(new EntidadLibro(
+					"111-11-45747-11-1",
+					"libro del futuro",
+					3,
+					LocalDate.of(3333, 6, 3),
+					22.3));
+
 		} catch (IllegalArgumentException e) {
 			e.printStackTrace();
 		}
 
 		try {
-			biblioteca.agregar(
-					new EntidadLibro("111-11-45747-11-1", "libro del futuro", 3, LocalDate.of(3333, 6, 3), 22.3));
-		} catch (IllegalArgumentException e) {
-			e.printStackTrace();
-		}
+			biblioteca.agregar(new EntidadLibro(
+					"111-11-45746-12-0",
+					"ingresos negativos",
+					999999,
+					LocalDate.of(2021, 6, 3),
+					-999.));
 
-		try {
-			biblioteca.agregar(new EntidadLibro("111-11-45746-12-0", "ingresos negativos", 999999, LocalDate.of(2021, 6, 3), -999.));
 		} catch (IllegalArgumentException e) {
 			e.printStackTrace();
 		}
@@ -49,7 +63,7 @@ public class TestProyecto {
 		System.out.println("\nELIMINAR");
 		System.out.println("eliminado: " + biblioteca.eliminar("676-67-67676-67-6"));
 		System.out.println("eliminado: " + biblioteca.eliminar("676-67-67676-67-6"));
-		
+
 		System.out.println("\nCONTAR ELEMENTOS");
 		biblioteca.printarLibros();
 
