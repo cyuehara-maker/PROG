@@ -15,15 +15,15 @@ public class EntidadLibro {
 	public EntidadLibro(String isbn, String titulo, Integer numPaginas, LocalDate fechaPublicacion, Double precio) {
 
 		if (isbn == null || isbn.isBlank()) {
-			throw new IllegalArgumentException("id no puede ser null");
+			throw new IllegalArgumentException("isbn invalido");
 		}
 
 		if (titulo == null || titulo.isBlank()) {
-			throw new IllegalArgumentException("titulo no puede estar vacio");
+			throw new IllegalArgumentException("titulo invalido");
 		}
 
 		if (numPaginas == null || numPaginas < 1) {
-			throw new IllegalArgumentException("numPaginas no puede ser negativo");
+			throw new IllegalArgumentException("numPaginas negativo");
 		}
 
 		if (fechaPublicacion.isAfter(LocalDate.now())) {
@@ -69,7 +69,7 @@ public class EntidadLibro {
 	public void setPrecio(Double precio) {
 
 		if (precio < 0) {
-			throw new IllegalArgumentException("el precio no puede ser negativo");
+			throw new IllegalArgumentException("precio negativo");
 		}
 		
 		this.precio = precio;
@@ -92,7 +92,7 @@ public class EntidadLibro {
 
 	@Override
 	public String toString() {
-		return "Libro(ISBN=" + ISBN + ", titulo=" + titulo + ", precio=" + precio + ")";
+		return "Libro(ISBN=" + ISBN + ", titulo=" + titulo + ", precio=" + precio + ", prestado=" + prestado + ")";
 	}
 
 	@Override

@@ -1,6 +1,5 @@
 package tipos;
 
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,40 +49,70 @@ public class EntidadBiblioteca {
         return libro;
     }
 
-    public Integer contarLibros() {
-        
+    public Integer contar() {
+        return libros.size();
+    }
+    
+    public void mostrar() {
         for (int i = 0; i < libros.size(); i++) {
             System.out.println(i + 1 + ". " + libros.get(i));
         }
-
-        return libros.size();
     }
 
-    // filtrarPorPrestado
     public List<EntidadLibro> filtrarPorPrestado() {
         return libros.stream().filter(e -> e.getPrestado()).toList();
     }
 
-    // obtenerMayorAntiguedad
     public EntidadLibro obtenerMayorAntiguedad() {
         
         EntidadLibro res = null;
-        ChronoUnit udTiempo = ChronoUnit.DAYS;
 
         for (EntidadLibro libro : libros) {
-            if (res == null || libro.getAntiguedad(udTiempo) > res.getAntiguedad(udTiempo)) {
+            if (res == null || libro.getFechaPublicacion().isBefore(res.getFechaPublicacion())) {
                 res = libro;
             }
         }
 
         return res;
     }
-    // calcularMediaPrecio
+
+    public Double calcularMediaPrecio() {
+        
+        if (libros.size() == 0) {
+            return null;
+        }
+
+        Double sum = 0.;
+
+        for (EntidadLibro libro : libros) {
+            sum += libro.getPrecio();
+        }
+
+        double res = sum / libros.size();
+        return Math.round(res * 100) / 100.;
+    }
+    
     // cantidadLibrosDisponibles (disponibles para prestar)
+    public Integer cantidadLibrosDisponibles() {
+
+        // return (int) libros.stream().filter(e -> !e.getPrestado()).count();
+        
+        // Integer count = 0;
+        
+        // for (EntidadLibro libro : libros) {
+        //     if (!libro.getPrestado()) {
+        //         count++;
+        //     }
+        // } 
+        
+        // return count;
+
+        return libros.size() - filtrarPorPrestado().size();
+    }
 
     @Override
     public String toString() {
-        return "Biblioteca(nombre=" + nombre + ", libros=" + libros + ")";
+        return "Biblioteca(nombre=" + nombre + ", cantidad de libros=" + libros.size() + ")";
     }
 
 }
