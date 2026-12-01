@@ -14,7 +14,7 @@ public class EntidadLibro {
 	
 	public EntidadLibro(String isbn, String titulo, Integer numPaginas, LocalDate fechaPublicacion, Double precio) {
 
-		if (isbn == null) {
+		if (isbn == null || isbn.isBlank()) {
 			throw new IllegalArgumentException("id no puede ser null");
 		}
 

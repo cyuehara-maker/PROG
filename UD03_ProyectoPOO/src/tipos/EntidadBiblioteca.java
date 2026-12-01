@@ -49,11 +49,19 @@ public class EntidadBiblioteca {
         return libro;
     }
 
-    public void printarLibros() {
+    public Integer contarLibros() {
+        
         for (int i = 0; i < libros.size(); i++) {
             System.out.println(i + 1 + ". " + libros.get(i));
         }
+
+        return libros.size();
     }
+
+    // filtrarPorPrestado
+    // obtenerMayorAntiguedad
+    // calcularMediaPrecio
+    // cantidadLibrosDisponibles (disponibles para prestar)
 
     @Override
     public String toString() {
