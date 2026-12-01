@@ -60,7 +60,17 @@ public class EntidadBiblioteca {
     }
 
     public List<EntidadLibro> filtrarPorPrestado() {
-        return libros.stream().filter(e -> e.getPrestado()).toList();
+        // return libros.stream().filter(e -> e.getPrestado()).toList();
+
+        ArrayList<EntidadLibro> prestados = new ArrayList<>();
+
+        for (EntidadLibro libro : libros) {
+            if (libro.getPrestado()) {
+                prestados.add(libro);
+            }
+        }
+
+        return prestados;
     }
 
     public EntidadLibro obtenerMayorAntiguedad() {
