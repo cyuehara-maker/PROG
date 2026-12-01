@@ -14,7 +14,7 @@ public class EntidadLibro {
 	
 	public EntidadLibro(String isbn, String titulo, Integer numPaginas, LocalDate fechaPublicacion, Double precio) {
 
-		if (isbn == null || isbn.isBlank()) {
+		if (isbn == null || isbn.isBlank() || !isbn.matches("^978-(?:\\d+-){3}\\d$")) {
 			throw new IllegalArgumentException("isbn invalido");
 		}
 
