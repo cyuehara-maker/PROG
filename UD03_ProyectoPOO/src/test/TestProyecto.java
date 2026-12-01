@@ -35,6 +35,11 @@ public class TestProyecto {
 
 		System.out.println("\nPROPIEDAD CALCULADA: 14");
 		System.out.println(libro2.getAntiguedad(ChronoUnit.YEARS));
+
+		System.out.println("\nAPLICAR DESCUENTO: 100.5 90.45");
+		System.out.println(libro1.getPrecio());
+		libro1.aplicarDescuento(10.);
+		System.out.println(libro1.getPrecio());
 		
 		// BIBLIOTECA
 		System.out.println("\nENTIDAD BIBLIOTECA");

@@ -81,11 +81,11 @@ public class EntidadLibro {
 
 	public void aplicarDescuento(Double descuento) {
 
-		if (descuento == null || descuento > 1 || descuento < 0) {
-			throw new IllegalArgumentException("descuento debe ser entre 0.0 y 1.0");
+		if (descuento == null || descuento < 0 || descuento > 100) {
+			throw new IllegalArgumentException("descuento fuera de rango (0-100)%");
 		}
 		
-		double precioNuevo = precio * (1 - descuento);
+		double precioNuevo = precio * (100 - descuento) / 100;
 		precioNuevo = Math.round(precioNuevo * 100) / 100.;
 		setPrecio(precioNuevo);
 	}
