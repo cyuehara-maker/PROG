@@ -56,5 +56,10 @@ public class TestProyecto {
 
 		EntidadLibro eliminado = biblioteca.eliminar("456");
 		System.out.println(eliminado);
+
+		biblioteca.buscar("123-45-67891-23-5").setPrestado(true);
+		System.out.println(biblioteca.filtrarPorPrestado());
+
+		System.out.println(biblioteca.obtenerMayorAntiguedad());
 	}
 }

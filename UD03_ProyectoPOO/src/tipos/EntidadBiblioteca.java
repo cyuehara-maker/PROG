@@ -1,5 +1,6 @@
 package tipos;
 
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,7 +60,24 @@ public class EntidadBiblioteca {
     }
 
     // filtrarPorPrestado
+    public List<EntidadLibro> filtrarPorPrestado() {
+        return libros.stream().filter(e -> e.getPrestado()).toList();
+    }
+
     // obtenerMayorAntiguedad
+    public EntidadLibro obtenerMayorAntiguedad() {
+        
+        EntidadLibro res = null;
+        ChronoUnit udTiempo = ChronoUnit.DAYS;
+
+        for (EntidadLibro libro : libros) {
+            if (res == null || libro.getAntiguedad(udTiempo) > res.getAntiguedad(udTiempo)) {
+                res = libro;
+            }
+        }
+
+        return res;
+    }
     // calcularMediaPrecio
     // cantidadLibrosDisponibles (disponibles para prestar)
 
