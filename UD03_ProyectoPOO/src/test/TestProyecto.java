@@ -51,7 +51,8 @@ public class TestProyecto {
 		System.out.println("eliminado: " + biblioteca.eliminar("676-67-67676-67-6"));
 		
 		System.out.println("\nCONTAR ELEMENTOS");
-		biblioteca.printarLibros();
+		Integer total = biblioteca.contarLibros();
+		System.out.println(total); // 5
 
 		EntidadLibro eliminado = biblioteca.eliminar("456");
 		System.out.println(eliminado);
