@@ -115,15 +115,24 @@ public class TestProyecto {
 		System.out.println("\nCANTIDAD LIBROS DISPONIBLES: 3 0");
 		System.out.println(biblioteca1.cantidadLibrosDisponibles());
 		System.out.println(biblioteca2.cantidadLibrosDisponibles());
+		
+		System.out.println("\nCANTIDAD PAGINAS TOTALES: 43 0");
+		System.out.println(biblioteca1.paginasTotales());
+		System.out.println(biblioteca2.paginasTotales());
 
 		try {
 			
 			EntidadLibro libroTry = biblioteca1.obtenerMayorAntiguedad();
 			libroTry.setPrecio(-999.);
-
+			
 		} catch (IllegalArgumentException e) {
+			System.out.println("\nTRY_CATCH");
 			e.printStackTrace();
 		}
+
+		System.out.println("\nQUEMAR LA BIBLIOTECA: cantidad de libros=0");
+		biblioteca1.alejandria();
+		System.out.println(biblioteca1);
 
 	}
 }

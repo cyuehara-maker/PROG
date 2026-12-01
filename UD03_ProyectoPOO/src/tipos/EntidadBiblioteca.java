@@ -60,8 +60,6 @@ public class EntidadBiblioteca {
     }
 
     public List<EntidadLibro> filtrarPorPrestado() {
-        // return libros.stream().filter(e -> e.getPrestado()).toList();
-
         ArrayList<EntidadLibro> prestados = new ArrayList<>();
 
         for (EntidadLibro libro : libros) {
@@ -102,22 +100,25 @@ public class EntidadBiblioteca {
         return Math.round(res * 100) / 100.;
     }
     
-    // cantidadLibrosDisponibles (disponibles para prestar)
     public Integer cantidadLibrosDisponibles() {
-
-        // return (int) libros.stream().filter(e -> !e.getPrestado()).count();
-        
-        // Integer count = 0;
-        
-        // for (EntidadLibro libro : libros) {
-        //     if (!libro.getPrestado()) {
-        //         count++;
-        //     }
-        // } 
-        
-        // return count;
-
         return libros.size() - filtrarPorPrestado().size();
+    }
+
+    public Integer paginasTotales() {
+        
+        Integer numPaginas = 0;
+
+        for (EntidadLibro libro : libros) {
+            numPaginas += libro.getNumPaginas();
+        }
+
+        return numPaginas;
+    }
+
+    public void alejandria() {
+        for (EntidadLibro libro : getLibros()) {
+            eliminar(libro.getISBN());
+        }
     }
 
     @Override
