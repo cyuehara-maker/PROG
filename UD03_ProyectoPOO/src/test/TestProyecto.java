@@ -4,7 +4,7 @@
  * la biblioteca lleva una lista de los libros que han pasado por esta.
  *
  * Libro:
- * El ISBN se establece en el constructor y no puede cambiarse después.
+ * El ISBN se establece en el constructor y no puede cambiarse después, solo ISBN-13.
  * Incluye getters y solo los setters razonables.
  * aplicarDescuento() cambia el estado del objeto con una regla de negocio.
  * getAntiguedad() es un método de propiedad calculada.
@@ -114,10 +114,10 @@ public class TestProyecto {
 		System.out.println(biblioteca1.contar() + " libros restantes");
 
 		System.out.println("\nFILTRAR POR PRESTADO: [] [2]");
-		System.out.println(biblioteca1.filtrarPorPrestado());
+		System.out.println(biblioteca1.filtrarPorPrestado(true));
 		biblioteca1.buscar("123-45-67891-23-5").setPrestado(true);
 		biblioteca1.buscar("234-34-34342-33-2").setPrestado(true);
-		System.out.println(biblioteca1.filtrarPorPrestado());
+		System.out.println(biblioteca1.filtrarPorPrestado(true));
 
 		// biblioteca llena y biblioteca vacia
 		EntidadBiblioteca biblioteca2 = new EntidadBiblioteca("tu biblioteca");
@@ -137,6 +137,10 @@ public class TestProyecto {
 		System.out.println("\nCANTIDAD PAGINAS TOTALES: 43 0");
 		System.out.println(biblioteca1.paginasTotales());
 		System.out.println(biblioteca2.paginasTotales());
+
+		System.out.println("\nBUSCAR POR TITULO: libroso null");
+		System.out.println(biblioteca1.buscarPorTitulo("libroso"));
+		System.out.println(biblioteca2.buscarPorTitulo("no existe"));
 
 		try {
 

@@ -52,18 +52,18 @@ public class EntidadBiblioteca {
     public Integer contar() {
         return libros.size();
     }
-    
+
     public void mostrar() {
         for (int i = 0; i < libros.size(); i++) {
             System.out.println(i + 1 + ". " + libros.get(i));
         }
     }
 
-    public List<EntidadLibro> filtrarPorPrestado() {
+    public List<EntidadLibro> filtrarPorPrestado(Boolean prestado) {
         ArrayList<EntidadLibro> prestados = new ArrayList<>();
 
         for (EntidadLibro libro : libros) {
-            if (libro.getPrestado()) {
+            if (libro.getPrestado() == prestado) {
                 prestados.add(libro);
             }
         }
@@ -72,7 +72,7 @@ public class EntidadBiblioteca {
     }
 
     public EntidadLibro obtenerMayorAntiguedad() {
-        
+
         EntidadLibro res = null;
 
         for (EntidadLibro libro : libros) {
@@ -85,10 +85,6 @@ public class EntidadBiblioteca {
     }
 
     public Double calcularMediaPrecio() {
-        
-        if (libros.size() == 0) {
-            return null;
-        }
 
         Double sum = 0.;
 
@@ -99,13 +95,13 @@ public class EntidadBiblioteca {
         double res = sum / libros.size();
         return Math.round(res * 100) / 100.;
     }
-    
+
     public Integer cantidadLibrosDisponibles() {
-        return libros.size() - filtrarPorPrestado().size();
+        return filtrarPorPrestado(false).size();
     }
 
     public Integer paginasTotales() {
-        
+
         Integer numPaginas = 0;
 
         for (EntidadLibro libro : libros) {
@@ -113,6 +109,17 @@ public class EntidadBiblioteca {
         }
 
         return numPaginas;
+    }
+
+    public EntidadLibro buscarPorTitulo(String titulo) {
+
+        for (EntidadLibro libro : libros) {
+            if (libro.getTitulo().equals(titulo)) {
+                return libro;
+            }
+        }
+        
+        return null;
     }
 
     public void alejandria() {
