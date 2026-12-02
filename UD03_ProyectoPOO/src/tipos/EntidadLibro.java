@@ -14,16 +14,16 @@ public class EntidadLibro {
 	
 	public EntidadLibro(String isbn, String titulo, Integer numPaginas, LocalDate fechaPublicacion, Double precio) {
 
-		if (isbn == null || isbn.isBlank()) {
-			throw new IllegalArgumentException("id no puede ser null");
+		if (isbn == null || isbn.isBlank() || !isbn.matches("\\d{3}-\\d{2}-\\d{5}-\\d{2}-\\d")) {
+			throw new IllegalArgumentException("isbn invalido");
 		}
 
 		if (titulo == null || titulo.isBlank()) {
-			throw new IllegalArgumentException("titulo no puede estar vacio");
+			throw new IllegalArgumentException("titulo invalido");
 		}
 
 		if (numPaginas == null || numPaginas < 1) {
-			throw new IllegalArgumentException("numPaginas no puede ser negativo");
+			throw new IllegalArgumentException("numPaginas negativo");
 		}
 
 		if (fechaPublicacion.isAfter(LocalDate.now())) {
@@ -69,7 +69,7 @@ public class EntidadLibro {
 	public void setPrecio(Double precio) {
 
 		if (precio < 0) {
-			throw new IllegalArgumentException("el precio no puede ser negativo");
+			throw new IllegalArgumentException("precio negativo");
 		}
 		
 		this.precio = precio;
@@ -81,18 +81,18 @@ public class EntidadLibro {
 
 	public void aplicarDescuento(Double descuento) {
 
-		if (descuento == null || descuento > 1 || descuento < 0) {
-			throw new IllegalArgumentException("descuento debe ser entre 0.0 y 1.0");
+		if (descuento == null || descuento < 0 || descuento > 100) {
+			throw new IllegalArgumentException("descuento fuera de rango (0-100)%");
 		}
 		
-		double precioNuevo = precio * (1 - descuento);
+		double precioNuevo = precio * (100 - descuento) / 100;
 		precioNuevo = Math.round(precioNuevo * 100) / 100.;
 		setPrecio(precioNuevo);
 	}
 
 	@Override
 	public String toString() {
-		return "Libro(ISBN=" + ISBN + ", titulo=" + titulo + ", precio=" + precio + ")";
+		return "Libro(ISBN=" + ISBN + ", titulo=" + titulo + ", precio=" + precio + ", prestado=" + prestado + ")";
 	}
 
 	@Override

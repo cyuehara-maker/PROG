@@ -49,23 +49,88 @@ public class EntidadBiblioteca {
         return libro;
     }
 
-    public Integer contarLibros() {
-        
-        for (int i = 0; i < libros.size(); i++) {
-            System.out.println(i + 1 + ". " + libros.get(i));
-        }
-
+    public Integer contar() {
         return libros.size();
     }
 
-    // filtrarPorPrestado
-    // obtenerMayorAntiguedad
-    // calcularMediaPrecio
-    // cantidadLibrosDisponibles (disponibles para prestar)
+    public void mostrar() {
+        for (int i = 0; i < libros.size(); i++) {
+            System.out.println(i + 1 + ". " + libros.get(i));
+        }
+    }
+
+    public List<EntidadLibro> filtrarPorPrestado(Boolean prestado) {
+        ArrayList<EntidadLibro> prestados = new ArrayList<>();
+
+        for (EntidadLibro libro : libros) {
+            if (libro.getPrestado() == prestado) {
+                prestados.add(libro);
+            }
+        }
+
+        return prestados;
+    }
+
+    public EntidadLibro obtenerMayorAntiguedad() {
+
+        EntidadLibro res = null;
+
+        for (EntidadLibro libro : libros) {
+            if (res == null || libro.getFechaPublicacion().isBefore(res.getFechaPublicacion())) {
+                res = libro;
+            }
+        }
+
+        return res;
+    }
+
+    public Double calcularMediaPrecio() {
+
+        Double sum = 0.;
+
+        for (EntidadLibro libro : libros) {
+            sum += libro.getPrecio();
+        }
+
+        double res = sum / libros.size();
+        return Math.round(res * 100) / 100.;
+    }
+
+    public Integer cantidadLibrosDisponibles() {
+        return filtrarPorPrestado(false).size();
+    }
+
+    public Integer paginasTotales() {
+
+        Integer numPaginas = 0;
+
+        for (EntidadLibro libro : libros) {
+            numPaginas += libro.getNumPaginas();
+        }
+
+        return numPaginas;
+    }
+
+    public EntidadLibro buscarPorTitulo(String titulo) {
+
+        for (EntidadLibro libro : libros) {
+            if (libro.getTitulo().equals(titulo)) {
+                return libro;
+            }
+        }
+        
+        return null;
+    }
+
+    public void alejandria() {
+        for (EntidadLibro libro : getLibros()) {
+            eliminar(libro.getISBN());
+        }
+    }
 
     @Override
     public String toString() {
-        return "Biblioteca(nombre=" + nombre + ", libros=" + libros + ")";
+        return "Biblioteca(nombre=" + nombre + ", cantidad de libros=" + libros.size() + ")";
     }
 
 }
