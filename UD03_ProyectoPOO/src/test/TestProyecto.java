@@ -152,9 +152,11 @@ public class TestProyecto {
 			e.printStackTrace();
 		}
 
+		biblioteca1.agregar(new EntidadLibro("999-99-99999-99-9", "t", 10, LocalDate.of(2024, 5, 5), 1.1));
+		biblioteca1.grafico(1);
+		System.out.println(biblioteca1.primeroPorMargenPaginas(10, 3));
+
 		System.out.println("\nQUEMAR LA BIBLIOTECA: cantidad de libros=0");
 		biblioteca1.alejandria();
-		System.out.println(biblioteca1);
-
 	}
 }

@@ -1,5 +1,6 @@
 package tipos;
 
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -118,7 +119,7 @@ public class EntidadBiblioteca {
                 return libro;
             }
         }
-        
+
         return null;
     }
 
@@ -126,6 +127,53 @@ public class EntidadBiblioteca {
         for (EntidadLibro libro : getLibros()) {
             eliminar(libro.getISBN());
         }
+    }
+
+    // 12
+    // 1
+    public Mantenimiento mantenimiento(String isbn) {
+
+        EntidadLibro libro = buscar(isbn);
+
+        if (libro == null) {
+            return Mantenimiento.NO_ENCONTRADO;
+        }
+
+        if (libro.getAntiguedad(ChronoUnit.YEARS) < 3) {
+            return Mantenimiento.NO;
+        }
+        if (libro.getAntiguedad(ChronoUnit.YEARS) < 6) {
+            return Mantenimiento.NORMAL;
+        }
+        return Mantenimiento.URGENTE;
+    }
+
+    // 2
+    public void grafico(Integer divisor) {
+        
+        for (EntidadLibro libro : libros) {
+            String grafico = "";
+            for (int i = 0; i < libro.getPrecio() / divisor; i++) {
+                grafico += '*';
+            }
+            System.out.println(String.format("%80s %-1s", libro, grafico));
+        }
+    }
+
+    // 3
+    public EntidadLibro primeroPorMargenPaginas(Integer intervalo, Integer margen) {
+
+        for (EntidadLibro libro : libros) {
+
+            Double paginas = (double) libro.getNumPaginas();
+            Double nextInterval = Math.ceil(paginas / intervalo) * intervalo;
+            
+            if ((nextInterval - margen) <= paginas && paginas <= nextInterval) {
+                return libro;
+            }
+        }
+
+        return null;
     }
 
     @Override
