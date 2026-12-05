@@ -94,7 +94,7 @@ public class EntidadBiblioteca {
         }
 
         double res = sum / libros.size();
-        return Math.round(res * 100) / 100.;
+        return redondear(res);
     }
 
     public Integer cantidadLibrosDisponibles() {
@@ -174,6 +174,59 @@ public class EntidadBiblioteca {
         }
 
         return null;
+    }
+
+    // 4
+    public Double getCosteRecursivo() {
+        return redondear(getCosteRecursivo(0));
+    }
+
+    private Double getCosteRecursivo(Integer i) {
+        
+        if (i == libros.size()) {
+            return 0.;
+        }
+        
+        return libros.get(i).getPrecio() + getCosteRecursivo(i + 1);
+    }
+
+    // 5
+    public Integer primeraVentanaObjetivo(Integer longitud, Double objetivo) {
+
+        for (int i = 0; i < libros.size() - longitud; i++) {
+            Double ventana = 0.;
+            for (int j = 0; j < longitud; j++) {
+                ventana += libros.get(i + j).getPrecio();
+                if (ventana >= objetivo) {
+                    return i;
+                }
+            }
+        }
+
+        return -1;
+    }
+
+    // 6
+    public Boolean alterntesPrices(Double threshold) {
+
+        if (libros.size() <= 1) {
+            return true;
+        }
+
+        Boolean prev = libros.get(0).getPrecio() < threshold;
+
+        for (int i = 1; i < libros.size(); i++) {
+            if (prev == libros.get(i).getPrecio() < threshold) {
+                return false;
+            }
+            prev = !prev;
+        }
+
+        return true;
+    }
+
+    private Double redondear(Double precio) {
+        return Math.round(precio * 100) / 100.;
     }
 
     @Override
