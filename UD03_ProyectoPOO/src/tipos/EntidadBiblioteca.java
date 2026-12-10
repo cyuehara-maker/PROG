@@ -168,7 +168,7 @@ public class EntidadBiblioteca {
             Double paginas = (double) libro.getNumPaginas();
             Double nextInterval = Math.ceil(paginas / intervalo) * intervalo;
             
-            if ((nextInterval - margen) <= paginas && paginas <= nextInterval) {
+            if ((nextInterval - margen) <= paginas) {
                 return libro;
             }
         }
