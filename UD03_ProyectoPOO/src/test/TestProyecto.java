@@ -152,9 +152,33 @@ public class TestProyecto {
 			e.printStackTrace();
 		}
 
+		System.out.println("\nBLOQUE A UD2 POO");
+		biblioteca1.agregar(new EntidadLibro("999-99-99999-99-9", "t", 10, LocalDate.of(2024, 5, 5), 1.1));
+		
+		System.out.println("\nMANTENIMIENTO");
+		System.out.println(biblioteca1.mantenimiento("999-99-99999-99-9"));
+		System.out.println(biblioteca1.mantenimiento("234-34-34342-33-2"));
+		
+		System.out.println("\nGRAFICO");
+		biblioteca1.grafico(2);
+		
+		System.out.println("\nPRIMERO POR MARGEN DE PAGINAS");
+		System.out.println(biblioteca1.primeroPorMargenPaginas(15, 5));
+		
+		System.out.println("\nCOSTE RECURSIVO");
+		System.out.println(biblioteca1.getCosteRecursivo());
+
+		System.out.println("\nPRIMERA VENTANA OBJETIVO");
+		System.out.println(biblioteca1.primeraVentanaObjetivo(2, 25.));
+		
+		System.out.println("\nALTERNATES PRICES");
+		System.out.println(biblioteca1.alterntesPrices(4.));
+		biblioteca1.agregar(new EntidadLibro("888-88-88888-88-8", "alg", 789, LocalDate.of(212, 7, 15), 1.));
+		System.out.println(biblioteca1.alterntesPrices(4.));
+		System.out.println(biblioteca2.alterntesPrices(null));
+		biblioteca1.mostrar();
+
 		System.out.println("\nQUEMAR LA BIBLIOTECA: cantidad de libros=0");
 		biblioteca1.alejandria();
-		System.out.println(biblioteca1);
-
 	}
 }
