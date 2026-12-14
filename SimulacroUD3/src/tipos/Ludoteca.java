@@ -57,7 +57,7 @@ public class Ludoteca {
     public List<Videojuego> obtenerPendientes() {
 
         List<Videojuego> pendientes = new ArrayList<>();
-        
+
         for (Videojuego videojuego : videojuegos) {
             if (!videojuego.getCompletado()) {
                 pendientes.add(videojuego);
@@ -86,15 +86,14 @@ public class Ludoteca {
         Integer parejas = 0;
 
         // evitar contar 2 veces la misma pareja:
-        // contando de forma triangular,
-        // de la misma manera que se corta una matriz
+        // contando en un recorrido triangular, se evitan las combinaciones repetidas
 
         // impedir que un videojuego forme pareja consigo mismo:
-        // el bucle j llega hasta como maximo hasta i - 1 
-        
+        // el bucle j llega hasta como maximo hasta i - 1
+
         for (int i = 0; i < videojuegos.size(); i++) {
-            for (int j = 0; j < i - 1; j++) {
-                Integer suma = videojuegos.get(0).getMinutosJugados() + videojuegos.get(j).getMinutosJugados();
+            for (int j = 0; j < i; j++) {
+                Integer suma = videojuegos.get(i).getMinutosJugados() + videojuegos.get(j).getMinutosJugados();
                 if (suma.equals(objetivo)) {
                     parejas++;
                 }
@@ -107,23 +106,77 @@ public class Ludoteca {
     // 5
     public Integer mayorRachaCreciente() {
 
-        int max = 0;
-        int count = 0;
+        Integer max = 0;
+        Integer count = 0;
 
-        for (int i = 0; i < videojuegos.size() - 1; i++) {
-            int anterior = videojuegos.get(i).getMinutosJugados();
-            int actual = videojuegos.get(i + 1).getMinutosJugados();
+        for (int i = 0; i < videojuegos.size(); i++) {
 
-            if (anterior < actual) {
+            if (i == 0) {
                 count++;
-                if (count >= max) {
-                    max = count;
-                }
-            } else {
-                count = 0;
+                continue;
+            }
+
+            Integer curr = videojuegos.get(i).getMinutosJugados();
+            Integer prev = videojuegos.get(i - 1).getMinutosJugados();
+            count = prev < curr ? count + 1 : 1;
+            max = Math.max(max, count);
+        }
+
+        return max;
+    }
+
+    // 6
+    public Integer contarCompletadosRecursivo() {
+        return contarCompletadosRecursivo(videojuegos.size() - 1);
+    }
+
+    private Integer contarCompletadosRecursivo(Integer i) {
+
+        Integer complete = 0;
+        
+        // lista vacia
+        if (videojuegos.size() == 0) {
+            complete = 0;
+
+        } else {
+            // i = 0
+            complete = videojuegos.get(i).getCompletado() ? 1 : 0;
+            
+            // i > 0
+            if (!i.equals(0)) {
+                complete += contarCompletadosRecursivo(i - 1);
             }
         }
 
-        return ++max;
+        return complete;
+
+        // if (videojuegos.size() == 0) {
+        //     return 0;
+        // }
+
+        // int completado = videojuegos.get(i).getCompletado() ? 1 : 0;
+        // if (i == 0) {
+        //     return completado;
+        // }
+        // return completado + contarCompletadosRecursivo(i - 1);
     }
+
+    // 7
+    public Videojuego firstLocalMaximum() {
+
+        Videojuego res = null;
+
+        for (int i = 1; i < videojuegos.size() - 1; i++) {
+            Integer prev = videojuegos.get(i - 1).getMinutosJugados();
+            Integer curr = videojuegos.get(i).getMinutosJugados();
+            Integer next = videojuegos.get(i + 1).getMinutosJugados();
+
+            if (prev < curr && next < curr) {
+                res = videojuegos.get(i);
+                break;
+            }
+        }
+
+        return res;
+    } 
 }
