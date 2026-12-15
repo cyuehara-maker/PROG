@@ -41,7 +41,7 @@ public class Videojuego {
 
     public void jugar(Integer minutos) {
         if (minutos > 0 && !completado) {
-            minutosJugados = getMinutosJugados() + minutos;
+            minutosJugados += minutos;
         }
     }
 
