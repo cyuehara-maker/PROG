@@ -26,10 +26,12 @@ public class Ludoteca {
 
         Videojuego res = null;
 
-        for (Videojuego videojuego : videojuegos) {
-            if (videojuego.getCodigo().equals(codigo)) {
-                res = videojuego;
-                break;
+        if (codigo != null) {
+            for (Videojuego videojuego : videojuegos) {
+                if (videojuego.getCodigo().equals(codigo)) {
+                    res = videojuego;
+                    break;
+                }
             }
         }
 
