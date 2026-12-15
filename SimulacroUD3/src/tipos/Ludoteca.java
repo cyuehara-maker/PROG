@@ -38,12 +38,10 @@ public class Ludoteca {
 
     public Boolean agregarVideojuego(Videojuego videojuego) {
 
-        Boolean agregado = true;
+        Boolean agregado = false;
 
-        if (videojuego == null || buscarVideojuego(videojuego.getCodigo()) != null) {
-            agregado = false;
-        } else {
-            videojuegos.add(videojuego);
+        if (videojuego != null && buscarVideojuego(videojuego.getCodigo()) == null) {
+            agregado = videojuegos.add(videojuego);
         }
 
         return agregado;
