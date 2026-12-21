@@ -101,5 +101,7 @@ public class TestProyecto {
         System.out.println(ludoteca7.firstLocalMaximum());
         System.out.println(ludoteca8.firstLocalMaximum());
         System.out.println(ludoteca9.firstLocalMaximum());
+
+        System.out.println("buscar null: " + ludoteca.buscarVideojuego(null));
     }
 }

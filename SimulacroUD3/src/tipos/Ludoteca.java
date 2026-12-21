@@ -26,10 +26,12 @@ public class Ludoteca {
 
         Videojuego res = null;
 
-        for (Videojuego videojuego : videojuegos) {
-            if (videojuego.getCodigo().equals(codigo)) {
-                res = videojuego;
-                break;
+        if (codigo != null) {
+            for (Videojuego videojuego : videojuegos) {
+                if (videojuego.getCodigo().equals(codigo)) {
+                    res = videojuego;
+                    break;
+                }
             }
         }
 
@@ -38,12 +40,10 @@ public class Ludoteca {
 
     public Boolean agregarVideojuego(Videojuego videojuego) {
 
-        Boolean agregado = true;
+        Boolean agregado = false;
 
-        if (videojuego == null || buscarVideojuego(videojuego.getCodigo()) != null) {
-            agregado = false;
-        } else {
-            videojuegos.add(videojuego);
+        if (videojuego != null && buscarVideojuego(videojuego.getCodigo()) == null) {
+            agregado = videojuegos.add(videojuego);
         }
 
         return agregado;
@@ -133,7 +133,7 @@ public class Ludoteca {
     private Integer contarCompletadosRecursivo(Integer i) {
 
         Integer complete = 0;
-        
+
         // lista vacia
         if (videojuegos.size() == 0) {
             complete = 0;
@@ -141,7 +141,7 @@ public class Ludoteca {
         } else {
             // i = 0
             complete = videojuegos.get(i).getCompletado() ? 1 : 0;
-            
+
             // i > 0
             if (!i.equals(0)) {
                 complete += contarCompletadosRecursivo(i - 1);
@@ -151,12 +151,12 @@ public class Ludoteca {
         return complete;
 
         // if (videojuegos.size() == 0) {
-        //     return 0;
+        // return 0;
         // }
 
         // int completado = videojuegos.get(i).getCompletado() ? 1 : 0;
         // if (i == 0) {
-        //     return completado;
+        // return completado;
         // }
         // return completado + contarCompletadosRecursivo(i - 1);
     }
@@ -178,5 +178,5 @@ public class Ludoteca {
         }
 
         return res;
-    } 
+    }
 }

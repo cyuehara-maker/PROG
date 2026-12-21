@@ -35,26 +35,18 @@ public class Videojuego {
         return minutosJugados;
     }
 
-    public void setMinutosJugados(Integer minutosJugados) {
-        this.minutosJugados = minutosJugados;
-    }
-
     public Boolean getCompletado() {
         return completado;
     }
 
-    public void setCompletado(Boolean completado) {
-        this.completado = completado;
-    }
-
     public void jugar(Integer minutos) {
         if (minutos > 0 && !completado) {
-            setMinutosJugados(getMinutosJugados() + minutos);
+            minutosJugados += minutos;
         }
     }
 
     public void completar() {
-        setCompletado(true);
+        completado = true;
     }
 
     public Double getHorasJugadas() {
